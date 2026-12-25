@@ -33,6 +33,11 @@ canvas#gl{position:fixed;inset:0}
 #power span{position:relative;font-weight:800}
 .off{opacity:.35;pointer-events:none}
 .btns{display:flex;gap:10px}.btns button{flex:1;padding:12px 6px}
+#phone:not(.hide){display:grid;gap:8px 14px;grid-template:"who act" auto "info act" auto "pad shoot" minmax(0,1fr) "btns shoot" auto/minmax(0,1.15fr) minmax(0,1fr);padding:10px max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#who{grid-area:who}#info{grid-area:info}#pad{grid-area:pad}.btns{grid-area:btns}#act{grid-area:act;justify-self:end;align-self:center}
+#shootrow{grid-area:shoot;height:auto;min-height:0}#spin{width:min(22vw,48vh);max-width:none;flex:none}
+#rotate{display:none}
+@media (orientation:portrait){#rotate{display:flex;position:fixed;inset:0;z-index:5;background:var(--room);align-items:center;justify-content:center;text-align:center;padding:30px;font-size:1.4rem}}
 </style></head><body>
 <div id="tv" class="hide">
  <div id="hud" class="hide"><div class="pl" id="p0"></div><div id="msg"></div><div class="pl" id="p1"></div></div>
@@ -45,6 +50,7 @@ canvas#gl{position:fixed;inset:0}
  </div>
 </div>
 <div id="phone" class="hide">
+ <div id="rotate">Turn your phone sideways to play.<br>If nothing changes, switch off rotation lock.</div>
  <h2 id="who">Connecting…</h2><div id="info"></div>
  <div id="pad">Swipe to aim</div>
  <div class="btns"><button id="left">◀ Fine</button><button id="view">Camera</button><button id="right">Fine ▶</button></div>
